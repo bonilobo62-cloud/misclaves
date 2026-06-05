@@ -332,6 +332,36 @@
   }
   .save-btn:active { opacity: 0.85; }
 
+  /* EDIT/DELETE BUTTONS */
+  .card-actions {
+    display: flex; gap: 8px;
+    margin-top: 12px; padding-top: 10px;
+    border-top: 1px solid rgba(45,212,191,0.1);
+  }
+  .btn-edit {
+    flex: 1;
+    background: rgba(20,184,166,0.15);
+    border: 1px solid var(--teal-700);
+    color: var(--teal-300);
+    border-radius: 10px;
+    padding: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .btn-edit:active { background: var(--teal-700); }
+  .btn-delete {
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: #fca5a5;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .btn-delete:active { background: rgba(239,68,68,0.3); }
+
   /* TOAST */
   .toast {
     position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
@@ -417,6 +447,46 @@
       <input type="text" id="f_notes" placeholder="Notas opcionales">
     </div>
     <button class="save-btn" id="saveBtn">💾 Guardar</button>
+  </div>
+</div>
+
+<!-- Modal EDITAR -->
+<div class="modal-overlay" id="editModalOverlay">
+  <div class="modal">
+    <h2>✏️ Editar cuenta <button class="modal-close" id="editModalClose">✕</button></h2>
+    <input type="hidden" id="e_id">
+    <div class="form-group">
+      <label>Nombre / Servicio</label>
+      <input type="text" id="e_name">
+    </div>
+    <div class="form-group">
+      <label>Categoría</label>
+      <select id="e_cat">
+        <option value="Compras">🛒 Compras</option>
+        <option value="Bancos">🏦 Bancos</option>
+        <option value="Redes Sociales">📱 Redes Sociales</option>
+        <option value="Trabajo">💼 Trabajo</option>
+        <option value="Correos">📧 Correos</option>
+        <option value="Otros">📁 Otros</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Usuario / Email</label>
+      <input type="text" id="e_user">
+    </div>
+    <div class="form-group">
+      <label>Contraseña</label>
+      <input type="text" id="e_pass">
+    </div>
+    <div class="form-group">
+      <label>Sitio Web</label>
+      <input type="text" id="e_web">
+    </div>
+    <div class="form-group">
+      <label>Notas</label>
+      <input type="text" id="e_notes">
+    </div>
+    <button class="save-btn" id="updateBtn">💾 Guardar cambios</button>
   </div>
 </div>
 
@@ -606,6 +676,37 @@ function render() {
   container.querySelectorAll(".field-value.password").forEach(el => {
     el.addEventListener("click", () => el.classList.toggle("visible"));
   });
+  container.querySelectorAll(".btn-edit").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const id = parseInt(btn.dataset.id);
+      const entry = data.find(d => d.id === id);
+      if (!entry) return;
+      document.getElementById("e_id").value = id;
+      document.getElementById("e_name").value = entry.name || "";
+      document.getElementById("e_cat").value = entry.cat || "Otros";
+      document.getElementById("e_user").value = entry.user || "";
+      document.getElementById("e_pass").value = entry.pass || "";
+      document.getElementById("e_web").value = entry.web || "";
+      document.getElementById("e_notes").value = entry.notes || "";
+      document.getElementById("editModalOverlay").classList.add("open");
+    });
+  });
+
+  container.querySelectorAll(".btn-delete").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const id = parseInt(btn.dataset.id);
+      const entry = data.find(d => d.id === id);
+      if (!entry) return;
+      if (confirm(`¿Borrar "${entry.name}"?`)) {
+        data = data.filter(d => d.id !== id);
+        saveData(); buildTabs(); render();
+        showToast("🗑️ Entrada borrada");
+      }
+    });
+  });
+
   container.querySelectorAll(".copy-btn").forEach(btn => {
     btn.addEventListener("click", e => {
       e.stopPropagation();
@@ -633,6 +734,10 @@ function cardHTML(d, q) {
       ${d.pass ? fieldRow("Contraseña", d.pass, true, true) : ""}
       ${d.web  ? fieldRow("Web", d.web, false) : ""}
       ${d.notes ? fieldRow("Notas", d.notes, false) : ""}
+      <div class="card-actions">
+        <button class="btn-edit" data-id="${d.id}">✏️ Editar</button>
+        <button class="btn-delete" data-id="${d.id}">🗑️ Borrar</button>
+      </div>
     </div>
   </div>`;
 }
@@ -684,6 +789,32 @@ document.getElementById("saveBtn").addEventListener("click", () => {
   document.getElementById("modalOverlay").classList.remove("open");
   ["f_name","f_user","f_pass","f_web","f_notes"].forEach(id => document.getElementById(id).value = "");
   showToast("✅ Cuenta guardada");
+});
+
+// ─── MODAL EDITAR ─────────────────────────────────────────────────────────────
+document.getElementById("editModalClose").addEventListener("click", () => {
+  document.getElementById("editModalOverlay").classList.remove("open");
+});
+document.getElementById("editModalOverlay").addEventListener("click", e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove("open");
+});
+
+document.getElementById("updateBtn").addEventListener("click", () => {
+  const id = parseInt(document.getElementById("e_id").value);
+  const idx = data.findIndex(d => d.id === id);
+  if (idx === -1) return;
+  data[idx] = {
+    ...data[idx],
+    name:  document.getElementById("e_name").value.trim(),
+    cat:   document.getElementById("e_cat").value,
+    user:  document.getElementById("e_user").value.trim(),
+    pass:  document.getElementById("e_pass").value.trim(),
+    web:   document.getElementById("e_web").value.trim(),
+    notes: document.getElementById("e_notes").value.trim(),
+  };
+  saveData(); buildTabs(); render();
+  document.getElementById("editModalOverlay").classList.remove("open");
+  showToast("✅ Cambios guardados");
 });
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
