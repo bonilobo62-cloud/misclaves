@@ -958,6 +958,13 @@ document.getElementById("updateBtn").addEventListener("click", () => {
   showToast("✅ Cambios guardados");
 });
 
+// ─── SERVICE WORKER ───────────────────────────────────────────────────────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(e => console.log('SW error:', e));
+  });
+}
+
 // ─── INSTALAR PWA ─────────────────────────────────────────────────────────────
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', function(e) {
