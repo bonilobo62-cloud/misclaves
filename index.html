@@ -72,6 +72,18 @@
     letter-spacing: -0.5px;
   }
   .header-top h1 span { color: var(--gold); }
+  .install-btn {
+    background: var(--teal-600);
+    color: #fff; border: none;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 0.75rem; font-weight: 700;
+    cursor: pointer;
+    display: none; align-items: center; gap: 5px;
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+  }
+  .install-btn.show { display: flex; }
   .header-top .total-badge {
     background: var(--teal-800);
     border: 1px solid var(--teal-600);
@@ -392,7 +404,10 @@
 <header>
   <div class="header-top">
     <h1>🔐 Mis<span>Claves</span></h1>
-    <span class="total-badge" id="totalBadge">0 entradas</span>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button class="install-btn" id="installBtn" onclick="installApp()">⬇️ Instalar</button>
+      <span class="total-badge" id="totalBadge">0 entradas</span>
+    </div>
   </div>
   <div class="search-wrap">
     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -428,11 +443,8 @@
         <option value="Trabajo">💼 Trabajo</option>
         <option value="Correos">📧 Correos</option>
         <option value="Otros">📁 Otros</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Usuario / Email</label>
-      <input type="text" id="f_user" placeholder="usuario@email.com">
+        <option value="Foros">💬 Foros</option>
+      </select> placeholder="usuario@email.com">
     </div>
     <div class="form-group">
       <label>Contraseña</label>
@@ -468,6 +480,7 @@
         <option value="Trabajo">💼 Trabajo</option>
         <option value="Correos">📧 Correos</option>
         <option value="Otros">📁 Otros</option>
+        <option value="Foros">💬 Foros</option>
       </select>
     </div>
     <div class="form-group">
@@ -572,6 +585,133 @@ const INITIAL_DATA = [
   {id:93, cat:"Otros",          name:"Router WiFi (Avatel)",    user:"wifiboniato",             pass:"Bonipaquimarley261720",web:"192.168.18.1",       notes:"Huawei EG8145V5 – Admin: Epuser / Boni2617"},
   {id:94, cat:"Otros",          name:"Clave Digital",           user:"09354990Q",               pass:"Boni2617",       web:"clave.gob.es",           notes:"Bonifacio – DNI 09354990Q"},
   {id:95, cat:"Otros",          name:"DNI Digital",             user:"09354990Q",               pass:"261726",         web:"",                       notes:"PIN: 261726"},
+
+  // CORREOS NUEVOS
+  {id:100,cat:"Correos",        name:"Gmail PRUEBAS",           user:"boniatolobotorres@gmail.com",pass:"lobo26172617",web:"gmail.com",              notes:""},
+  {id:101,cat:"Correos",        name:"Gmail ABUELA",            user:"abuelateresa1931@gmail.com",pass:"2617261720",  web:"gmail.com",              notes:""},
+  {id:102,cat:"Correos",        name:"Gmail HÉCTOR",            user:"hectorlobo1790@gmail.com",pass:"26172617",      web:"gmail.com",              notes:"hectorlobo90@gmail.com"},
+  {id:103,cat:"Correos",        name:"Gmail PAQUI",             user:"paquitorres265@gmail.com",pass:"Francisca265@&",web:"gmail.com",              notes:""},
+  {id:104,cat:"Correos",        name:"Gmail RAQUEL",            user:"marley201995@gmail.com",  pass:"raquel9020",    web:"gmail.com",              notes:""},
+  {id:105,cat:"Correos",        name:"Yahoo BONI",              user:"bonilobo62@yahoo.com",    pass:"boni26172617",  web:"yahoo.com",              notes:"bonilobo62@yahoo.es"},
+  {id:106,cat:"Correos",        name:"Yahoo MARLEY",            user:"androideslobo@yahoo.com", pass:"boni26172617",  web:"yahoo.com",              notes:"691884680"},
+  {id:107,cat:"Correos",        name:"Yahoo lobosolis62",       user:"lobosolis62@yahoo.com",   pass:"boni26172617",  web:"yahoo.com",              notes:""},
+  {id:108,cat:"Correos",        name:"Apple BONI iPhone",       user:"androideslobo@gmail.com", pass:"Lobo26172617",  web:"apple.com",              notes:"marley2617@hotmail.com"},
+  {id:109,cat:"Correos",        name:"Apple MAMÁ",              user:"fratomu@icloud.com",      pass:"Rogelio27@",    web:"icloud.com",             notes:""},
+  {id:110,cat:"Correos",        name:"Samsung Paqui",           user:"paquitorres265@gmail.com",pass:"@Paqui26172617",web:"samsung.com",            notes:""},
+  {id:111,cat:"Correos",        name:"Los Manitas Gmail",       user:"losmanitasmalaga@gmail.com",pass:"manitas2617", web:"gmail.com",              notes:""},
+  {id:112,cat:"Correos",        name:"Los Manitas Hotmail",     user:"losmanitasmalaga@hotmail.com",pass:"losmanitas2617",web:"outlook.com",         notes:"Facebook"},
+  {id:113,cat:"Correos",        name:"4Shared Nube",            user:"bonilobo62@gmail.com",    pass:"26172617",      web:"4shared.com",            notes:""},
+  {id:114,cat:"Correos",        name:"Dropbox BONI",            user:"bonilobo62@gmail.com",    pass:"26172617",      web:"dropbox.com",            notes:""},
+  {id:115,cat:"Correos",        name:"Dropbox MARLEY",          user:"marley2617@hotmail.com",  pass:"26172617",      web:"dropbox.com",            notes:""},
+  {id:116,cat:"Correos",        name:"Xiaomi cuenta",           user:"bonilobo62@gmail.com",    pass:"lobo26172617",  web:"mi.com",                 notes:""},
+  {id:117,cat:"Correos",        name:"KUMI",                    user:"androideslobo@gmail.com", pass:"lobo26172617",  web:"",                       notes:""},
+  {id:118,cat:"Correos",        name:"Lámpara Smart",           user:"androideslobo@gmail.com", pass:"lobo26172617",  web:"",                       notes:""},
+
+  // REDES SOCIALES NUEVAS
+  {id:120,cat:"Redes Sociales", name:"Facebook BONI Lobo",      user:"bonilobo62@gmail.com",    pass:"26172617202",   web:"facebook.com",           notes:"fotos"},
+  {id:121,cat:"Redes Sociales", name:"Facebook BONI Podemos",   user:"bonilobo62@hotmail.com",  pass:"26172617",      web:"facebook.com",           notes:""},
+  {id:122,cat:"Redes Sociales", name:"Facebook Boparahe",       user:"androideslobo@gmail.com", pass:"26172617",      web:"facebook.com",           notes:"boparahe lobo torres"},
+  {id:123,cat:"Redes Sociales", name:"Facebook MARLEY",         user:"marleyl2617@facebook.com",pass:"26172617",      web:"facebook.com",           notes:""},
+  {id:124,cat:"Redes Sociales", name:"Facebook Marley Lobo",    user:"androideslobo@gmail.com", pass:"marley2617",    web:"facebook.com",           notes:""},
+  {id:125,cat:"Redes Sociales", name:"Twitter BONI",            user:"bonilobo62@gmail.com",    pass:"boni26172617",  web:"twitter.com",            notes:""},
+  {id:126,cat:"Redes Sociales", name:"Twitter MARLEY",          user:"691884680",               pass:"androideslobo2617",web:"twitter.com",          notes:"@marleyloso"},
+  {id:127,cat:"Redes Sociales", name:"TikTok bonilobo62",       user:"androideslobo@gmail.com", pass:"lobo26172617",  web:"tiktok.com",             notes:"lobo"},
+  {id:128,cat:"Redes Sociales", name:"TikTok ventas",           user:"lobosolis62@yahoo.com",   pass:"@Lobosolis26172617",web:"tiktok.com",           notes:"@lobosolis62"},
+  {id:129,cat:"Redes Sociales", name:"Spotify androides",       user:"androideslobo@gmail.com", pass:"bonibicicleta",  web:"spotify.com",            notes:""},
+  {id:130,cat:"Redes Sociales", name:"Spotify BONI",            user:"bonilobo62@gmail.com",    pass:"bonilobo2617",  web:"spotify.com",            notes:""},
+  {id:131,cat:"Redes Sociales", name:"Spotify MARLEY",          user:"marley2617@gmail.com",    pass:"lobosolis2617", web:"spotify.com",            notes:"marley2617"},
+  {id:132,cat:"Redes Sociales", name:"Spotify PAQUI",           user:"paquitores265@gmail.com", pass:"paqui265",      web:"spotify.com",            notes:""},
+  {id:133,cat:"Redes Sociales", name:"HBO MAX",                 user:"bonilobo62@gmail.com",    pass:"lobo26172617",  web:"hbomax.com",             notes:""},
+  {id:134,cat:"Redes Sociales", name:"Netflix",                 user:"bonilobo62@gmail.com",    pass:"lobosolis2617", web:"netflix.com",            notes:""},
+  {id:135,cat:"Redes Sociales", name:"Discord LOBO",            user:"bonilobo62@hotmail.com",  pass:"lobo26172617",  web:"discord.com",            notes:"lobo"},
+  {id:136,cat:"Redes Sociales", name:"Discord BONI",            user:"androideslobo@gmail.com", pass:"lobo26172617",  web:"discord.com",            notes:"boni"},
+  {id:137,cat:"Redes Sociales", name:"MEGA androides",          user:"androideslobo@gmail.com", pass:"lobo26172617",  web:"mega.nz",                notes:"androides"},
+  {id:138,cat:"Redes Sociales", name:"MEGA BONI",               user:"bonilobo62@gmail.com",    pass:"lobosolis2617", web:"mega.nz",                notes:""},
+  {id:139,cat:"Redes Sociales", name:"MEGA LOBO",               user:"bonilobo62@hotmail.com",  pass:"lobo26172617",  web:"mega.nz",                notes:"LOBO"},
+  {id:140,cat:"Redes Sociales", name:"MEGA MARLEY",             user:"marley2617@gmail.com",    pass:"lobosolis26172617",web:"mega.nz",              notes:"Marley"},
+  {id:141,cat:"Redes Sociales", name:"Deezer BONI",             user:"bonilobo62@gmail.com",    pass:"26172617",      web:"deezer.com",             notes:""},
+  {id:142,cat:"Redes Sociales", name:"Deezer MARLEY",           user:"marley2617@gmail.com",    pass:"Boni_2617",     web:"deezer.com",             notes:""},
+  {id:143,cat:"Redes Sociales", name:"Flipboard revista",       user:"marley2617@gmail.com",    pass:"26172617",      web:"flipboard.com",          notes:"bonilobo"},
+  {id:144,cat:"Redes Sociales", name:"Togetherprice",           user:"bonilobo62@gmail.com",    pass:"Boni26172617",  web:"app.togetherprice.com",  notes:""},
+  {id:145,cat:"Redes Sociales", name:"MIUI cuenta",             user:"bonilobo62@gmail.com",    pass:"boni26172617",  web:"mi.com",                 notes:""},
+  {id:146,cat:"Redes Sociales", name:"ASUS cuenta",             user:"androideslobo@gmail.com", pass:"boni26172617",  web:"asus.com",               notes:""},
+  {id:147,cat:"Redes Sociales", name:"FLYME",                   user:"696005321",               pass:"Boni26172617",  web:"flyme.com",              notes:"bonilobo"},
+  {id:148,cat:"Redes Sociales", name:"SONY cuenta",             user:"marley2617@gmail.com",    pass:"boni26172617",  web:"sony.com",               notes:""},
+  {id:149,cat:"Redes Sociales", name:"SONY Reparaciones",       user:"bonilobo62@gmail.com",    pass:"boni26172617",  web:"mysupport.sonymobile.com",notes:""},
+  {id:150,cat:"Redes Sociales", name:"Madbid subastas",         user:"bonilobo62@gmail.com",    pass:"bonilobo62",    web:"es.madbid.com",          notes:""},
+  {id:151,cat:"Redes Sociales", name:"Mediaset / Antena3",      user:"bonilobo62@gmail.com",    pass:"26172617",      web:"mitele.es",              notes:""},
+  {id:152,cat:"Redes Sociales", name:"HERE Mapas",              user:"bonilobo62@hotmail.com",  pass:"boni2617",      web:"here.com",               notes:""},
+  {id:153,cat:"Redes Sociales", name:"Lenovo cuenta",           user:"bonilobo62@gmail.com",    pass:"boni26172617",  web:"lenovo.com",             notes:""},
+  {id:154,cat:"Redes Sociales", name:"Lenovo pulsera",          user:"marley2617@gmail.com",    pass:"26172617",      web:"lenovo.com",             notes:"Marley"},
+  {id:155,cat:"Redes Sociales", name:"Line BONI",               user:"bonilobo62@gmail.com",    pass:"boni26172617",  web:"line.me",                notes:""},
+  {id:156,cat:"Redes Sociales", name:"Line MARLEY",             user:"marley2617@gmail.com",    pass:"26172617",      web:"line.me",                notes:""},
+  {id:157,cat:"Redes Sociales", name:"Clickbank Marketing",     user:"bonilobo62@gmail.com",    pass:"@@BOni2617",    web:"clickbank.com",          notes:"boparahe"},
+  {id:158,cat:"Redes Sociales", name:"KODI Palantir",           user:"bonilobo62@gmail.com",    pass:"@Lobo26172617", web:"",                       notes:"boni"},
+  {id:159,cat:"Redes Sociales", name:"Panda Dome PC",           user:"androideslobo@gmail.com", pass:"boni26172617",  web:"",                       notes:"Bonifacio"},
+  {id:160,cat:"Redes Sociales", name:"LifeFitness Gym",         user:"bonilobo62@gmail.com",    pass:"@boni26172617", web:"",                       notes:""},
+  {id:161,cat:"Redes Sociales", name:"Synegim",                 user:"bonilobo62@gmail.com",    pass:"boni26172617",  web:"",                       notes:""},
+  {id:162,cat:"Redes Sociales", name:"Robótica",                user:"bonilobo62@gmail.com",    pass:"lobo26172617",  web:"",                       notes:""},
+  {id:163,cat:"Redes Sociales", name:"Play Store BONI",         user:"androideslobo@gmail.com", pass:"26172617",      web:"play.google.com",        notes:"androideslobo"},
+
+  // BANCOS NUEVOS
+  {id:170,cat:"Bancos",         name:"Banco Santander",         user:"",                        pass:"62659095",      web:"bancosantander.es",      notes:"PIN2: 5227"},
+  {id:171,cat:"Bancos",         name:"Bankinter",               user:"24215780t",               pass:"Boni26172617",  web:"bankinter.com",          notes:"IBAN: 5520.91******.7408 – límite 1.000€"},
+  {id:172,cat:"Bancos",         name:"Banext",                  user:"bonilobo62@gmail.com",    pass:"2617",          web:"",                       notes:"PIN: 2617"},
+  {id:173,cat:"Bancos",         name:"Binance criptomoneda",    user:"androideslobo@gmail.com", pass:"Lobo26172617",  web:"binance.com",            notes:""},
+  {id:174,cat:"Bancos",         name:"Correos (banco)",         user:"bonilobo62@gmail.com",    pass:"@Boni26172617", web:"correos.es",             notes:"PIN2: 696005321"},
+  {id:175,cat:"Bancos",         name:"Samsung Cloud",           user:"bonilobo62@gmail.com",    pass:"@Lobo26172617", web:"samsung.com",            notes:"691884680"},
+  {id:176,cat:"Bancos",         name:"Revolut",                 user:"bonilobo62@gmail.com",    pass:"261726",        web:"revolut.com",            notes:"691884680 / 696005321"},
+  {id:177,cat:"Bancos",         name:"Sabadell",                user:"bonilobo62@gmail.com",    pass:"09354261",      web:"bancsabadell.com",       notes:""},
+  {id:178,cat:"Bancos",         name:"Seguros Línea Directa",   user:"24215780t",               pass:"Boni26172617",  web:"lineadirecta.com",       notes:""},
+  {id:179,cat:"Bancos",         name:"Unicaja",                 user:"09354990Q",               pass:"26172617",      web:"unicaja.es",             notes:""},
+  {id:180,cat:"Bancos",         name:"Yoigo cuenta",            user:"699005321",               pass:"123456",        web:"yoigo.com",              notes:""},
+  {id:181,cat:"Bancos",         name:"Simyo móviles",           user:"09354990q",               pass:"lobo26172617",  web:"simyo.es",               notes:"bonilobo62@hotmail.com"},
+  {id:182,cat:"Bancos",         name:"Mi Fit Paqui (MiBand4)",  user:"fratomu@hotmail.com",     pass:"paqui26172617", web:"",                       notes:"fratomu"},
+  {id:183,cat:"Bancos",         name:"MIBP Puntos",             user:"bonilobo62",              pass:"Boni2617",      web:"mibp.es",                notes:"marley2617@hotmail.com"},
+  {id:184,cat:"Bancos",         name:"EQUIFAX Boni",            user:"Bonifacio",               pass:"Boni26172617@", web:"equifax.es",             notes:"bonilobo62@gmail.com"},
+  {id:185,cat:"Bancos",         name:"EQUIFAX Paqui",           user:"francisca torres",        pass:"Paqui26172617@",web:"equifax.es",             notes:""},
+  {id:186,cat:"Bancos",         name:"PayPal LOBO",             user:"androideslobo@gmail.com", pass:"Boni26172617",  web:"paypal.com",             notes:""},
+
+  // DOCUMENTOS PERSONALES
+  {id:190,cat:"Otros",          name:"DNI Boni",                user:"09354990Q",               pass:"261726",        web:"",                       notes:"Bonifacio Lobo – 06/08/1962 – Estepona – 696005321"},
+  {id:191,cat:"Otros",          name:"DNI Paqui",               user:"24215780T",               pass:"",              web:"",                       notes:"02-04-1965 – 686835776 – NSS: 33/10340972/50"},
+  {id:192,cat:"Otros",          name:"DNI Raquel",              user:"09076540-G",              pass:"",              web:"",                       notes:"20-01-1995 – NSS: 291086855517"},
+  {id:193,cat:"Otros",          name:"DNI Héctor",              user:"71670589J",               pass:"",              web:"",                       notes:"17-04-1990"},
+  {id:194,cat:"Otros",          name:"DNI Abuela Teresa",       user:"23350233N",               pass:"",              web:"",                       notes:"Teresa Muñoz – 958552231"},
+  {id:195,cat:"Otros",          name:"DNI Abuelo José",         user:"23358640R",               pass:"",              web:"",                       notes:"Jose Torres – Granada – 662028048"},
+  {id:196,cat:"Otros",          name:"Coche BMW 525",           user:"O-8158-BJ",               pass:"",              web:"",                       notes:"BMW 525 i"},
+  {id:197,cat:"Otros",          name:"Movistar",                user:"09354990Q",               pass:"2617bonilo",    web:"movistar.es",            notes:""},
+  {id:198,cat:"Otros",          name:"Orange ADSL fijo",        user:"09354990Q",               pass:"bonilobo62",    web:"orange.es",              notes:"bonilobo62@gmail.com"},
+  {id:199,cat:"Otros",          name:"Orange móvil",            user:"696005321",               pass:"26172617",      web:"orange.es",              notes:"bonilobo62@gmail.com"},
+
+  // FOROS Y APPS
+  {id:200,cat:"Foros",          name:"Aptoide",                 user:"bonilobo62@gmail.com",    pass:"26172617",      web:"aptoide.com",            notes:""},
+  {id:201,cat:"Foros",          name:"ComunidadMoviles",        user:"bonilobo62",              pass:"26172617",      web:"comunidadmoviles.com",   notes:""},
+  {id:202,cat:"Foros",          name:"El Vago (Vagos)",         user:"bonilobo62",              pass:"26172617",      web:"vagos.wamba.com",        notes:"foro pda"},
+  {id:203,cat:"Foros",          name:"FonYou",                  user:"09354990",                pass:"bonilobo62",    web:"fonyou.es",              notes:"668862917 – pin 261726"},
+  {id:204,cat:"Foros",          name:"Foro Chile Android",      user:"bonilobo62",              pass:"boni2617",      web:"",                       notes:"gmail.com"},
+  {id:205,cat:"Foros",          name:"Foro El Apeadero",        user:"bonilobo62",              pass:"26172617",      web:"el-apeadero.com",        notes:"foro GPS – bonilobo62@yahoo.es"},
+  {id:206,cat:"Foros",          name:"JJForum",                 user:"bonilobo62",              pass:"26172617",      web:"jjforum.es",             notes:"foro GPS y PDAs"},
+  {id:207,cat:"Foros",          name:"HTCMania",                user:"bonilobo62",              pass:"26172617",      web:"htcmania.com",           notes:"foro PDA"},
+  {id:208,cat:"Foros",          name:"HTCSpain",                user:"bonilobo62",              pass:"26172617",      web:"htcspain.com",           notes:"foro PDA"},
+  {id:209,cat:"Foros",          name:"Inves correo",            user:"cuchi62@inves.es",        pass:"26172617",      web:"inves.es",               notes:""},
+  {id:210,cat:"Foros",          name:"Parlingo",                user:"bonilobo62",              pass:"26172617",      web:"",                       notes:"bonilobo62@hotmail.com"},
+  {id:211,cat:"Foros",          name:"PDAExpertos",             user:"bonilobo62",              pass:"26172617",      web:"pdaexpertos.com",        notes:"foro PDA"},
+  {id:212,cat:"Foros",          name:"Run GPS",                 user:"bonilobo62",              pass:"26172617",      web:"",                       notes:"bonilobo62@gmail.com"},
+  {id:213,cat:"Foros",          name:"Skifyre",                 user:"bonilobo62@gmail.com",    pass:"26172617",      web:"skyfire.com",            notes:""},
+  {id:214,cat:"Foros",          name:"Softonic",                user:"cuchi62@inves.es",        pass:"26172617",      web:"softonic.es",            notes:""},
+  {id:215,cat:"Foros",          name:"Telefónica",              user:"cuchi62",                 pass:"26172617",      web:"telefonica.es",          notes:"bonilobo@hotmail.com"},
+  {id:216,cat:"Foros",          name:"Todo PocketPC",           user:"bonilobo62",              pass:"26172617",      web:"todopocketpc.com",       notes:"foro PDA"},
+  {id:217,cat:"Foros",          name:"Uptodown",                user:"bonilobo62",              pass:"26172617",      web:"uptodown.com",           notes:""},
+  {id:218,cat:"Foros",          name:"XDA Foro",                user:"bonilobo62",              pass:"lobo26172617",  web:"xdaforums.com",          notes:"bonilobo62@hotmail.com"},
+  {id:219,cat:"Foros",          name:"Opera navegador",         user:"bonilobo62@gmail.com",    pass:"lobosolis26172617",web:"opera.com",            notes:"boni"},
+  {id:220,cat:"Foros",          name:"Podemos info",            user:"bonilobo62@gmail.com",    pass:"boni2617",      web:"participa.podemos.info", notes:""},
+  {id:221,cat:"Foros",          name:"SeriesLy",                user:"bonilobo62",              pass:"26172617",      web:"",                       notes:"bonilobo62@gmail.com"},
+  {id:222,cat:"Foros",          name:"Wi-Black CORP",           user:"bonilobo62",              pass:"26172617",      web:"",                       notes:"bonilobo62@gmail.com"},
+  {id:223,cat:"Foros",          name:"Primo número internet",   user:"marley2617",              pass:"boni26172617",  web:"",                       notes:"androideslobo@gmail.com"},
+  {id:224,cat:"Foros",          name:"Kaspersky Password",      user:"bonilobo62@gmail.com",    pass:"Boni26172617",  web:"",                       notes:""},
+  {id:225,cat:"Foros",          name:"Change.org",              user:"marley2617@gmail.com",    pass:"26172617",      web:"change.org",             notes:""},
+  {id:226,cat:"Foros",          name:"LENOVO Foro",             user:"bonilobo62@gmail.com",    pass:"boni26172617",  web:"lenovo.com",             notes:""},
 ];
 
 const CATEGORY_META = {
@@ -581,6 +721,7 @@ const CATEGORY_META = {
   "Redes Sociales": { icon: "📱", color: "#db2777" },
   "Trabajo":        { icon: "💼", color: "#d97706" },
   "Otros":          { icon: "📁", color: "#64748b" },
+  "Foros":          { icon: "💬", color: "#6366f1" },
 };
 
 // ─── STATE ───────────────────────────────────────────────────────────────────
@@ -816,6 +957,33 @@ document.getElementById("updateBtn").addEventListener("click", () => {
   document.getElementById("editModalOverlay").classList.remove("open");
   showToast("✅ Cambios guardados");
 });
+
+// ─── INSTALAR PWA ─────────────────────────────────────────────────────────────
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBtn').classList.add('show');
+});
+window.addEventListener('appinstalled', function() {
+  document.getElementById('installBtn').classList.remove('show');
+  deferredPrompt = null;
+});
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function() { deferredPrompt = null; });
+  } else {
+    showToast("📱 Menú del navegador → Añadir a pantalla inicio");
+  }
+}
+// Mostrar en móvil si no está instalada
+setTimeout(function() {
+  var btn = document.getElementById('installBtn');
+  if (!deferredPrompt && /android|iphone|ipad/.test(navigator.userAgent.toLowerCase())) {
+    btn.classList.add('show');
+  }
+}, 1500);
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
 loadData();
